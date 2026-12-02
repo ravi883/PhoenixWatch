@@ -30,3 +30,4 @@ twilio==9.11.1
 tzdata==2026.3
 urllib3==2.8.0
 yarl==1.25.1
+gunicorn==27.0.1
