@@ -15,7 +15,7 @@
 
         <meta charset="utf-8"/>
         <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-        <title>Phoenixwala - Timeless Precision</title>
+        <title>Product Detail - Buy Online | Phoenixwala</title>
 
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
         <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -292,6 +292,49 @@
                         height: 350px;
                     }
                 }
+                /* Thumbnail Gallery */
+                .thumbnail-viewport {
+                    width: 100%;
+                    min-width: 0;
+                    max-width: 100%;
+                    display: block;
+                    overflow-x: auto;
+                    overflow-y: hidden;
+                    box-sizing: border-box;
+                    scrollbar-width: thin;
+                    -webkit-overflow-scrolling: touch;
+                }
+
+                .thumbnail-track {
+                    display: flex;
+                    flex-direction: row;
+                    flex-wrap: nowrap;
+                    width: max-content;
+                    min-width: 100%;
+                    gap: 12px;
+                }
+
+                .thumbnail-track .thumb-btn {
+                    display: flex;
+                    flex: 0 0 100px;
+                    width: 100px;
+                    height: 100px;
+                    min-width: 100px;
+                    padding: 4px;
+                    overflow: hidden;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 8px;
+                }
+
+                @media (min-width: 1024px) {
+                    .thumbnail-track .thumb-btn {
+                        flex-basis: 150px;
+                        width: 150px;
+                        height: 150px;
+                        min-width: 150px;
+                    }
+                }
         </style>
 
     </head>
@@ -334,7 +377,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <div class="grid grid-cols-1 lg:grid-cols-12 xl:gap-16 items-start">
             
             <!-- LEFT: Interactive Gallery & Micro-Inspect Zoom Canvas (7 Cols) -->
-            <div class="lg:col-span-7 flex flex-col space-y-6">
+            <div class="lg:col-span-7 flex flex-col space-y-6 min-w-0 w-full">
                 <!-- Main Hero Watch Display with Zoom Capability -->
                 <div class="relative bg-[#fafafa] border border-[#e5e7eb] rounded-xl overflow-hidden group shadow-sm">
                     <div class="absolute top-5 right-5 z-20 flex items-center bg-white/95 border border-[#e5e7eb] rounded-lg p-1 shadow-sm space-x-1">
@@ -361,23 +404,25 @@ document.addEventListener("DOMContentLoaded", function () {
                 </div>
                 
                 <!-- Thumbnail Gallery -->
-                <div class="grid grid-cols-4 gap-3 sm:gap-4">
-                    {% for image in product.images.all %}
-                        <button
-                            type="button"
-                            class="thumb-btn w-full max-w-[100px] sm:max-w-[100px] lg:max-w-[150px] justify-self-center aspect-square rounded-lg p-1 transition-all flex items-center justify-center group overflow-hidden shadow-sm"
-                            data-src="{{ image.image.url }}">
-
-                            <div class="w-full h-full rounded overflow-hidden bg-[#f3f4f6]">
-                                <img
-                                    alt="{{ product.name }}"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                    src="{{ image.image.url }}"
-                                />
-                            </div>
-
-                        </button>
-                    {% endfor %}
+                
+                <div class="thumbnail-viewport">
+                    <div class="thumbnail-track">
+                        {% for image in product.images.all %}
+                            <button
+                                type="button"
+                                class="thumb-btn"
+                                data-src="{{ image.image.url }}"
+                            >
+                                <div class="w-full h-full rounded overflow-hidden bg-[#f3f4f6]">
+                                    <img
+                                        alt="{{ product.name }}"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                        src="{{ image.image.url }}"
+                                    />
+                                </div>
+                            </button>
+                        {% endfor %}
+                    </div>
                 </div>
 
             

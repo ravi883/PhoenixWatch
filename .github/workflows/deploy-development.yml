@@ -56,6 +56,15 @@ jobs:
 
             python manage.py migrate --noinput
 
+            echo "Installing Node dependencies..."
+
+            npm ci
+
+            echo "Building Tailwind CSS..."
+
+            npm run tailwind:build
+            npm run tailwind:build:second
+
             echo "Collecting static files..."
 
             python manage.py collectstatic --noinput
