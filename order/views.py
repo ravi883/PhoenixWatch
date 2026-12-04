@@ -935,7 +935,7 @@ def cancel_order_view(request, order_id):
                         "amount": refund_amount_in_paise,
                     }
                 )
-
+                print(refund)
             except Exception as e:
 
                 transaction.set_rollback(True)
@@ -966,6 +966,8 @@ def cancel_order_view(request, order_id):
             if hasattr(payment_detail,"razorpay_refund_id"):
                 update_fields.append("razorpay_refund_id")
 
+            payment_detail.refunded_amount = refund['amount'] / Decimal("100")
+            update_fields.append("refunded_amount")
 
             payment_detail.save(update_fields=update_fields)
             refund_created = True

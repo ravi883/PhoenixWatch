@@ -108,6 +108,7 @@ class OrderPaymentDetail(BaseModel):
     razorpay_payment_id = models.CharField(max_length=255, blank=True, null=True)
     razorpay_signature = models.CharField(max_length=500, blank=True, null=True)
     razorpay_refund_id = models.CharField(max_length=100,blank=True,null=True)
+    refunded_amount = models.DecimalField(max_digits=12, decimal_places=2, default=00)
 
     class Meta:
         db_table = "order_payment_detail"

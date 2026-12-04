@@ -91,6 +91,7 @@ class OrderPaymentDetailsInline(admin.StackedInline):
         "razorpay_payment_id",
         "razorpay_signature",
         "razorpay_refund_id",
+        "refunded_amount",
         "created_at",
         "updated_at",
     )
@@ -106,6 +107,7 @@ class OrderPaymentDetailsInline(admin.StackedInline):
         "razorpay_payment_id",
         "razorpay_signature",
         "razorpay_refund_id",
+        "refunded_amount",  
     )
 
 
