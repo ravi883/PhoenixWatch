@@ -61,7 +61,7 @@ def home_view(request):
     strap_types = StrapType.objects.filter(is_active=True).order_by('created_at')
 
     best_sellers = Products.objects.filter(
-        is_active=True
+        is_active=True, is_best_seller=True
     ).order_by('-updated_at')[:4].prefetch_related("images")
 
     categories = []
