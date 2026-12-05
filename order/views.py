@@ -935,7 +935,7 @@ def cancel_order_view(request, order_id):
                         "amount": refund_amount_in_paise,
                     }
                 )
-                print(refund)
+
             except Exception as e:
 
                 transaction.set_rollback(True)

@@ -335,6 +335,67 @@
                         min-width: 150px;
                     }
                 }
+
+                /* Product Video Thumbnail */
+                .video-thumb-btn {
+                    position: relative;
+                    cursor: pointer;
+                    flex-shrink: 0;
+                }
+
+                .video-thumb-btn video {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    pointer-events: none;
+                }
+
+                /* Video Modal */
+                #product-video-modal {
+                    backdrop-filter: blur(5px);
+                    position: fixed !important;
+                    inset: 0 !important;
+                    z-index: 999999 !important;
+                    isolation: isolate;
+                }
+
+                #product-video-modal > div {
+                    position: relative;
+                    z-index: 1000000;
+                }
+
+                #main-product-video {
+                    max-width: 100%;
+                    height: auto;
+                    max-height: 85vh;
+                }
+
+                /* Mobile */
+                @media (max-width: 767px) {
+                #product-video-modal {
+                    padding-left: 16px !important;
+                    padding-right: 16px !important;
+                    box-sizing: border-box;
+                }
+
+                #product-video-modal > div {
+                    width: 100%;
+                    max-width: 100%;
+                    margin-left: auto;
+                    margin-right: auto;
+                }
+
+                #main-product-video {
+                    display: block;
+                    width: 100%;
+                    max-width: 100%;
+                    height: auto;
+                    max-height: 75vh;
+                    object-fit: contain;
+                    margin-left: auto;
+                    margin-right: auto;
+                }
+            }
         </style>
 
     </head>
@@ -422,6 +483,52 @@ document.addEventListener("DOMContentLoaded", function () {
                                 </div>
                             </button>
                         {% endfor %}
+                        {% if product.video %}
+                            <button
+                                type="button"
+                                class="thumb-btn video-thumb-btn border border-[#e5e7eb] relative"
+                                data-video="{{ product.video.url }}"
+                                aria-label="Play product video"
+                            >
+                                <video
+                                    class="w-full h-full object-cover rounded"
+                                    src="{{ product.video.url }}"
+                                    muted
+                                    playsinline
+                                    preload="metadata"
+                                ></video>
+
+                                <span class="absolute inset-0 flex items-center justify-center bg-black/30 rounded">
+                                    <span class="material-symbols-outlined text-white text-4xl">
+                                        play_circle
+                                    </span>
+                                </span>
+                            </button>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div id="product-video-modal"
+                    class="fixed inset-0 z-[99999] hidden items-center justify-center bg-black/90 p-3 sm:p-6"
+                    role="dialog" aria-modal="true" aria-label="Product video">
+                    <div class="relative w-full max-w-5xl">
+                        <!-- Close Button -->
+                        <button type="button" id="close-product-video"
+                            class="absolute -top-12 right-0 text-white hover:text-gray-300" aria-label="Close video">
+
+                            <span class="material-symbols-outlined text-4xl">
+                                close
+                            </span>
+                        </button>
+
+                        <!-- Video Player -->
+                        <div class="w-full bg-black rounded-xl overflow-hidden">
+                            <video id="main-product-video"
+                                class="w-full max-h-[85vh] object-contain mx-auto"
+                                controls playsinline preload="metadata">
+                                Your browser does not support video playback.
+                            </video>
+                        </div>
                     </div>
                 </div>
 
@@ -946,40 +1053,104 @@ document.addEventListener("DOMContentLoaded", function () {
 <script>
     document.addEventListener('DOMContentLoaded', () => {
       // 2. Main Product Image & Zoom Logic
-      const mainImage = document.getElementById('main-product-image');
-      const zoomViewport = document.getElementById('zoom-viewport');
-      const currentViewLabel = document.getElementById('current-view-label');
-      const thumbButtons = document.querySelectorAll('.thumb-btn');
+        const mainImage = document.getElementById('main-product-image');
+        const zoomViewport = document.getElementById('zoom-viewport');
+        const currentViewLabel = document.getElementById('current-view-label');
+        const thumbButtons = document.querySelectorAll('.thumb-btn');
 
-      let currentScale = 1;
-      let isHovering = false;
+        let currentScale = 1;
+        let isHovering = false;
 
-      // Thumbnail Click Handlers
-      thumbButtons.forEach(btn => {
+        // Thumbnail Click Handlers
+        const videoModal = document.getElementById('product-video-modal');
+        const productVideo = document.getElementById('main-product-video');
+        const closeVideoBtn = document.getElementById('close-product-video');
+
+    function closeProductVideo() {
+        if (!videoModal || !productVideo) return;
+
+        productVideo.pause();
+        productVideo.removeAttribute('src');
+        productVideo.load();
+
+        videoModal.classList.add('hidden');
+        videoModal.classList.remove('flex');
+
+        document.body.style.overflow = '';
+    }
+
+    thumbButtons.forEach(btn => {
+
         btn.addEventListener('click', () => {
-          const newSrc = btn.getAttribute('data-src');
-          const newLabel = btn.getAttribute('data-label');
-          
-          if (newSrc && mainImage) {
-            mainImage.src = newSrc;
-          }
-          if (newLabel && currentViewLabel) {
-            currentViewLabel.textContent = newLabel;
-          }
 
-          // Active thumbnail ring styling
-          thumbButtons.forEach(b => {
-            b.classList.remove('border-black', 'border-2');
-            b.classList.add('border', 'border-[#e5e7eb]');
-          });
-          btn.classList.remove('border-[#e5e7eb]', 'border');
-          btn.classList.add('border-black', 'border-2');
+            // Check if clicked thumbnail is a video
+            const videoSrc = btn.getAttribute('data-video');
 
-          // Reset zoom level on image switch
-          currentScale = 1;
-          mainImage.style.transform = 'scale(1)';
+            if (videoSrc) {
+
+                if (!videoModal || !productVideo) return;
+
+                productVideo.src = videoSrc;
+
+                videoModal.classList.remove('hidden');
+                videoModal.classList.add('flex');
+
+                document.body.style.overflow = 'hidden';
+
+                productVideo.play().catch(error => {
+                    console.log('Video autoplay blocked:', error);
+                });
+
+                return;
+            }
+
+            // Normal image thumbnail
+            const newSrc = btn.getAttribute('data-src');
+
+            if (newSrc && mainImage) {
+                mainImage.src = newSrc;
+            }
+
+            // Active thumbnail styling
+            thumbButtons.forEach(b => {
+                b.classList.remove('border-black', 'border-2');
+                b.classList.add('border', 'border-[#e5e7eb]');
+            });
+
+            btn.classList.remove('border-[#e5e7eb]', 'border');
+            btn.classList.add('border-black', 'border-2');
+
+            // Reset zoom
+            currentScale = 1;
+
+            if (mainImage) {
+                mainImage.style.transform = 'scale(1)';
+            }
         });
-      });
+
+    });
+
+    // Close button
+    if (closeVideoBtn) {
+        closeVideoBtn.addEventListener('click', closeProductVideo);
+    }
+
+    // Click outside video
+    if (videoModal) {
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                closeProductVideo();
+            }
+        });
+    }
+
+    // Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && videoModal &&
+            !videoModal.classList.contains('hidden')) {
+            closeProductVideo();
+        }
+    });
 
       // Desktop Hover Cursor-Tracking Zoom
       if (zoomViewport && mainImage) {
