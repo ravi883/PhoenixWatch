@@ -49,6 +49,7 @@ class Products(BaseModel):
     stock = models.PositiveIntegerField(default=0)
     slug = models.SlugField(max_length=220,unique=True, null=True, blank=True)
     color = models.TextField(blank=True)
+    video = models.FileField(upload_to="products/videos/", blank=True, null=True)
     is_best_seller = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
 
