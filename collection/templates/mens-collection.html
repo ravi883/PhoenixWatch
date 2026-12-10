@@ -93,23 +93,40 @@
                 </button>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-gutter gap-y-16">
+            <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-3 md:gap-x-gutter gap-y-8 md:gap-y-16 items-stretch">
                 {% for product in products %}
                     <!-- Product Card 1 -->
-                    <a href="{% url 'product-detail' product.slug %}">
-                        <div class="group flex flex-col">
-                            <div class="relative aspect-[4/5] bg-surface-container-low rounded-lg overflow-hidden mb-stack-md shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-shadow duration-300 group-hover:shadow-[0_12px_40px_rgb(0,0,0,0.08)]">
+                    <a href="{% url 'product-detail' product.slug %}" class="block h-full">
+                        <div class="group flex flex-col h-full">
+
+                            <!-- Fixed Image Height -->
+                            <div class="relative aspect-[4/4.5] md:aspect-[4/5] w-full bg-surface-container-low rounded-lg overflow-hidden mb-3 md:mb-stack-md shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-shadow duration-300 group-hover:shadow-[0_12px_40px_rgb(0,0,0,0.08)]">
+
                                 {% if product.primary_image %}
-                                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="{{ product.name }}" 
-                                    src="{{ product.primary_image.image.url }}"/>
+                                    <img
+                                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                        data-alt="{{ product.name }}"
+                                        src="{{ product.primary_image.image.url }}"
+                                    />
                                 {% endif %}
-                                <!-- <div class="absolute top-4 left-4 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded font-label-caps text-label-caps text-primary">New</div> -->
+
                             </div>
 
-                            <div class="text-center">
-                                <h3 class="font-headline-md text-headline-md text-primary mb-1">{{ product.name }}</h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant mb-2">{{ product.watch_type}} • {{ product.strap_type}}</p>
-                                <p class="font-body-lg text-body-lg text-primary">RS. {{ product.price }}</p>
+                            <!-- Equal Height Product Details -->
+                            <div class="text-center flex flex-col flex-1 min-h-[100px] md:min-h-[120px]">
+
+                                <h3 class="font-headline-md text-headline-md text-primary mb-1 text-sm md:text-base line-clamp-2 min-h-[40px] md:min-h-[48px]">
+                                    {{ product.name }}
+                                </h3>
+
+                                <p class="font-body-md text-body-md text-on-surface-variant mb-2 text-xs md:text-sm line-clamp-1 min-h-[20px]">
+                                    {{ product.watch_type }} • {{ product.strap_type }}
+                                </p>
+
+                                <p class="font-body-lg text-body-lg text-primary text-sm md:text-base mt-auto">
+                                    RS. {{ product.price }}
+                                </p>
+
                             </div>
                         </div>
                     </a>
