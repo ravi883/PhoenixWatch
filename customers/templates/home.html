@@ -310,6 +310,87 @@
                     right: 6px !important;
                 }
             }
+
+            /* Brand Logo Marquee */
+            .brand-marquee {
+                width: 100%;
+                overflow: hidden;
+            }
+
+            .brand-marquee-track {
+                display: flex;
+                width: max-content;
+                animation: brandScroll 25s linear infinite;
+                will-change: transform;
+            }
+
+            .brand-marquee-group {
+                display: flex;
+                flex: 0 0 auto;
+                align-items: center;
+                gap: 24px;
+                padding-right: 24px;
+            }
+
+            .brand-logo-item {
+                flex: 0 0 calc((min(100vw - 80px, 1200px) - 72px) / 4);
+                width: calc((min(100vw - 80px, 1200px) - 72px) / 4);
+                height: 90px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-sizing: border-box;
+                overflow: hidden;
+                padding: 10px 16px;
+            }
+
+            .brand-logo-item img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                object-position: center;
+            }
+
+            /* Continuous right-to-left scrolling */
+            @keyframes brandScroll {
+                from {
+                    transform: translateX(0);
+                }
+                to {
+                    transform: translateX(-50%);
+                }
+            }
+
+            /* Pause on hover */
+            .brand-marquee:hover .brand-marquee-track {
+                animation-play-state: paused;
+            }
+
+            /* Mobile */
+            @media (max-width: 767px) {
+                .brand-marquee-group {
+                    gap: 12px;
+                    padding-right: 12px;
+                }
+
+                .brand-logo-item {
+                    flex: 0 0 calc((100vw - 48px) / 2);
+                    width: calc((100vw - 48px) / 2);
+                    height: 75px;
+                    padding: 8px;
+                }
+
+                .brand-marquee-track {
+                    animation-duration: 18s;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .brand-marquee-track {
+                    animation: none;
+                }
+            }
         </style>
     </head>
 
@@ -525,6 +606,49 @@
                     <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
                         <h3 class="font-headline-lg text-headline-lg text-on-primary mb-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">KIDS</h3>
                         <a class="inline-block border-b-2 border-on-primary text-on-primary font-label-caps text-label-caps pb-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transform translate-y-0 md:translate-y-4 md:group-hover:translate-y-0 transition-all duration-500 md:delay-100" href="#">SHOP NOW</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+         <!-- Brand Logo Marquee -->
+        <section class="brand-marquee-section w-full py-8 md:py-10 overflow-hidden">
+
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-6">
+                    <h2 class="font-headline-lg text-headline-lg text-primary text-center mb-stack-lg">
+                        OUR BRANDS
+                    </h2>
+                </div>
+
+                <div class="brand-marquee overflow-hidden">
+                    <div class="brand-marquee-track" aria-hidden="true">
+                        <!-- First Set -->
+                        <div class="brand-marquee-group">
+                            {% for brand in brands %}
+                                <div class="brand-logo-item">
+                                    <img
+                                        src="{{ brand.logo.url }}"
+                                        alt="{{ brand.name }}"
+                                        loading="lazy"
+                                        class="w-full h-full object-contain"/>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Duplicate Set for Continuous Scrolling -->
+                        <div class="brand-marquee-group pb-8" aria-hidden="true">
+
+                            {% for brand in brands %}
+                                <div class="brand-logo-item">
+                                    <img
+                                        src="{{ brand.logo.url }}"
+                                        alt="" loading="lazy"
+                                        class="w-full h-full object-contain"
+                                    />
+                                </div>
+                            {% endfor %}
+                        </div>
                     </div>
                 </div>
             </div>

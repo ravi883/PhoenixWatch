@@ -60,6 +60,8 @@ def home_view(request):
     watch_types = WatchType.objects.filter(is_active=True).order_by("created_at")
     strap_types = StrapType.objects.filter(is_active=True).order_by('created_at')
 
+    brands = Brand.objects.filter(is_active=True)
+
     best_sellers = Products.objects.filter(
         is_active=True, is_best_seller=True
     ).order_by('-updated_at')[:4].prefetch_related("images")
@@ -92,7 +94,7 @@ def home_view(request):
     
         
     return render(request, "home.html",{ "banners": banners , 'headlines' : headlines, "categories": home_categories,"best_sellers": best_sellers,
-                                        })
+                    "brands": brands,})
 
 def logout_view(request):
     if request.session.keys():  

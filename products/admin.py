@@ -1,6 +1,19 @@
 from django.contrib import admin
 from .models import *
 
+@admin.register(Brand)
+class BrandAdmin(admin.ModelAdmin):
+
+    list_display = (
+        "name",
+        "slug",
+        "is_active",
+        "created_at",
+    )
+
+    list_filter = ("is_active",)
+    search_fields = ("name",)
+    prepopulated_fields = {"slug": ("name",) }
 
 @admin.register(Categories)
 class CategoryAdmin(admin.ModelAdmin):
