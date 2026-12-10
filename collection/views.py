@@ -9,7 +9,7 @@ from itertools import chain
 def mens_collection_view(request):
     mens_products = Products.objects.filter(category__slug="mens-watches", is_active=True).prefetch_related("images")
 
-    paginator = Paginator(mens_products, 4)  # 4 products per page
+    paginator = Paginator(mens_products, 8)  # 4 products per page
     page_number = request.GET.get("page")
     products = paginator.get_page(page_number)
     

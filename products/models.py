@@ -1,9 +1,30 @@
 import random
 from django.db import models
 from customers.models import BaseModel
+from django.utils.text import slugify
 
 def generate_code(prefix, digits=6):
     return f"{prefix}{random.randint(10 ** (digits - 1), 10 ** digits - 1)}"
+
+class Brand(BaseModel):
+
+    name = models.CharField(max_length=150, unique=True)
+    slug = models.SlugField(max_length=180,unique=True, blank=True)
+    logo = models.ImageField( upload_to="brands/logos/", null=True,blank=True)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["name"]
+        verbose_name = "Brand"
+        verbose_name_plural = "Brands"
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name
 
 class Categories(BaseModel):
     name = models.CharField(max_length=100, unique=True)
