@@ -93,43 +93,46 @@
                 </button>
             </div>
 
-            <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-3 md:gap-x-gutter gap-y-8 md:gap-y-16 items-stretch">
+            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-6 lg:gap-8 transition-all duration-300"
+                id="product-grid">
                 {% for product in products %}
-                    <!-- Product Card 1 -->
-                    <a href="{% url 'product-detail' product.slug %}" class="block h-full">
-                        <div class="group flex flex-col h-full">
+                    <article class="product-card group flex flex-col bg-white border border-sand hover:border-gold transition-all duration-300 p-2 sm:p-3 relative">
+                        <!-- Product Card 1 -->
+                        <a href="{% url 'product-detail' product.slug %}" class="block h-full">
+                            <div class="group flex flex-col h-full">
 
-                            <!-- Fixed Image Height -->
-                            <div class="relative aspect-[4/4.5] md:aspect-[4/5] w-full bg-surface-container-low rounded-lg overflow-hidden mb-3 md:mb-stack-md shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-shadow duration-300 group-hover:shadow-[0_12px_40px_rgb(0,0,0,0.08)]">
+                                <div class="relative isolate w-full aspect-square overflow-hidden bg-[#f5f3ef] mb-2 sm:mb-3">                                                               
+                                    <img alt="{{ product.name }}"
+                                        class="card-zoom-img object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
+                                        src="{{ product.primary_image.image.url }}"/>
+                                </div>
 
-                                {% if product.primary_image %}
-                                    <img
-                                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                                        data-alt="{{ product.name }}"
-                                        src="{{ product.primary_image.image.url }}"
-                                    />
-                                {% endif %}
+                                <div class="flex-1 flex flex-col">
+                                    <h3 class="text-sm sm:text-base font-medium text-charcoal group-hover:text-gold transition-colors leading-snug truncate w-full">
+                                        {{ product.name }}
+                                    </h3>
 
+                                    <p class="text-[9px] sm:text-[11px] text-stone-500 mt-1 uppercase tracking-wide sm:tracking-wider truncate">
+                                        {{ product.strap_type }}
+                                    </p>
+
+                                    <!-- Price -->
+                                    <span class="text-xs sm:text-sm font-semibold text-charcoal mt-2">
+                                        ₹ {{ product.price }}
+                                    </span>
+
+                                    <!-- Add to Cart -->
+                                    <!-- <button
+                                        class="add-to-bag-btn w-full mt-2 sm:mt-3 bg-alabaster border border-stone-300 hover:border-gold hover:bg-gold hover:text-black px-1 sm:px-2 py-1.5 sm:py-2 text-[9px] sm:text-[10px] tracking-wide sm:tracking-widest uppercase transition-colors"
+                                        data-product-id="{{ product.product_id }}"
+                                        type="button">
+                                        Add to Cart
+                                    </button> -->
+
+                                </div>
                             </div>
-
-                            <!-- Equal Height Product Details -->
-                            <div class="text-center flex flex-col flex-1 min-h-[100px] md:min-h-[120px]">
-
-                                <h3 class="font-headline-md text-headline-md text-primary mb-1 text-sm md:text-base line-clamp-2 min-h-[40px] md:min-h-[48px]">
-                                    {{ product.name }}
-                                </h3>
-
-                                <p class="font-body-md text-body-md text-on-surface-variant mb-2 text-xs md:text-sm line-clamp-1 min-h-[20px]">
-                                    {{ product.watch_type }} • {{ product.strap_type }}
-                                </p>
-
-                                <p class="font-body-lg text-body-lg text-primary text-sm md:text-base mt-auto">
-                                    RS. {{ product.price }}
-                                </p>
-
-                            </div>
-                        </div>
-                    </a>
+                        </a>
+                    </article>
                 {% endfor %}
             </div>
 
