@@ -391,6 +391,43 @@
                     animation: none;
                 }
             }
+            .gender-grid {
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                width: 100%;
+            }
+
+            .gender-card {
+                position: relative;
+                min-width: 0;
+                height: 100%;
+                overflow: hidden;
+            }
+
+            .gender-card img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+
+            @media (max-width: 767px) {
+                .gender-grid {
+                    height: 180px !important;
+                    gap: 8px;
+                }
+
+                .gender-card h3 {
+                    font-size: 16px;
+                    line-height: 1.2;
+                    margin-bottom: 15px;
+                }
+
+                .gender-card a {
+                    font-size: 9px;
+                    white-space: nowrap;
+                }
+            }
         </style>
     </head>
 
@@ -581,8 +618,8 @@
         <!-- Shop By Gender Editorial -->
         <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" style="padding-bottom:50px; padding-top: 50px;">
             <h2 class="font-headline-lg text-headline-lg text-primary text-center mb-stack-lg">Shop By Gender</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter h-auto md:h-[600px]">
-                <div class="relative group overflow-hidden rounded-lg h-[400px] md:h-full cursor-pointer">
+            <div class="gender-grid grid grid-cols-3 gap-2 md:gap-gutter h-[180px] md:h-[600px]">
+                <div class="gender-card relative group overflow-hidden rounded-lg h-full min-w-0 cursor-pointer">
                     <img class="absolute inset-0 w-full h-full object-cover zoom-img transition-transform duration-700" data-alt="" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0JO1Z43OLy6KnzLX2RjomTBiMPmJ8IhzpaxqjwwkaK5t08r-ssA-ExdTf4GOj7XWlbf0TI-L3DcpdxXSV9UXOsK_o6BzPsDMP-zYFJDbgpGHIP8_61h4gkFxJVAhw4kJWcOp_XcWtz9IvQvykGMbNJ9thEyhEj3Q7spqu5_qTnQe6g8r1fNA6WmVOh-bDgWYaQ7GoixpHkj3ufOB4UohgTZE9ia802JPj9wxUN1pdVx1GxaXQa3Lu"/>
                     <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500"></div>
                     <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
@@ -591,7 +628,7 @@
                     </div>
                 </div>
 
-                <div class="relative group overflow-hidden rounded-lg h-[400px] md:h-full cursor-pointer">
+                <div class="gender-card relative group overflow-hidden rounded-lg h-full min-w-0 cursor-pointer">
                     <img class="absolute inset-0 w-full h-full object-cover zoom-img transition-transform duration-700" data-alt="" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAMWc2gtynbsmAeaujUA5UQwy0lrDjPToMajSLduLzKg99YX12JOTv468TQ5zTDKodHyflbtdZBeAsE3VrIWIBHwvV9cicaRM6SOzyVXil96hVXVMjm1ud_xPV7vD0zYxw-ubSfDorfrVoabXo2wbwlclCZNEPAX6xITJNBK52wpNy_4DBXthOC3lnhDTlTweu-KPWziR3RsKy2ZqX5yCBBlgNdYewws9JHIQQ2aRQQnbEoQDeuUmz"/>
                     <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500"></div>
                     <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
@@ -600,7 +637,7 @@
                     </div>
                 </div>
 
-                <div class="relative group overflow-hidden rounded-lg h-[400px] md:h-full cursor-pointer">
+                <div class="gender-card relative group overflow-hidden rounded-lg h-full min-w-0 cursor-pointer">
                     <img class="absolute inset-0 w-full h-full object-cover zoom-img transition-transform duration-700" data-alt="" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdb53nZoZn1YcMKdFsO6-1k80x8RYAnyEbgUZDuvCHxnO69Q3Z7PGUYOR51AJgDdHuVodd2imFknaio5ZaBrqPjgFtub25-yNyy3wAS_CopTcJ37Rf01SyDeFt_f0ZsCePxnYrNGI0mpAcimCQSnvE0IHzZSWa0umsExXdZKRDaxU2mF9VpJfXqSRz6rAcH3z4P0L0a1WokIpPxiqEg21FCbR9HxF6XaTpTSFUoMs7XTgofMb7L_Bb"/>
                     <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500"></div>
                     <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
