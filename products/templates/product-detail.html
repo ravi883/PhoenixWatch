@@ -1013,7 +1013,7 @@ document.addEventListener("DOMContentLoaded", function () {
             </div>
 
             <!-- 4-Card Luxury Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
                 {% for recomend_product in recomend_products %}
                 <!-- Recommendation 1 -->
                     {% if recomend_product.slug != product.slug %}
@@ -1032,15 +1032,13 @@ document.addEventListener("DOMContentLoaded", function () {
                                     
                                 </div>
                             </a>
-                            <div class="mt-6 pt-4 border-t border-[#e5e7eb] flex items-center justify-between">
-                                <div>
-                                    <span class="text-sm font-display font-bold text-[#0a0a0a]">₹ {{recomend_product.price}}</span>
-                                </div>
-                                <button id="add-to-bag-btn" data-product-id="{{ recomend_product.product_id }}" type="button"
-                                class="add-to-bag-btn bg-black hover:bg-neutral-800 text-white text-xs font-mono px-3 py-1.5 rounded transition-colors shadow-sm" onclick="quickAcquire('The Aethelgard Moonphase', '$74,000')">
-                                    Add to cart
-                                </button>
+                            <div class="mt-2 pt-4 border-t border-[#e5e7eb] flex items-center justify-between">
+                                <span class="text-sm font-display font-bold text-[#0a0a0a]">₹ {{recomend_product.price}}</span>
                             </div>
+                            <button id="add-to-bag-btn" data-product-id="{{ recomend_product.product_id }}" type="button"
+                            class="add-to-bag-btn bg-black hover:bg-neutral-800 text-white text-xs font-mono px-3 py-1.5 rounded transition-colors shadow-sm" onclick="quickAcquire('The Aethelgard Moonphase', '$74,000')">
+                                Add to cart
+                            </button>
                         </div>
                     {%endif %}
                 {% endfor %}
