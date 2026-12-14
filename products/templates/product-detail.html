@@ -396,6 +396,41 @@
                     margin-right: auto;
                 }
             }
+            #image-dots {
+                position: absolute !important;
+                bottom: 12px !important;
+                left: 0 !important;
+                right: 0 !important;
+                width: 100% !important;
+
+                display: flex !important;
+                flex-direction: row !important;
+                justify-content: center !important;
+                align-items: center !important;
+
+                gap: 8px;
+                transform: none !important;
+                z-index: 30;
+            }
+
+            #image-dots .image-dot {
+                flex: 0 0 9px;
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background: #bdbdbd;
+                border: 1px solid white;
+                padding: 0;
+                cursor: pointer;
+            }
+
+            #image-dots .image-dot.active {
+                flex-basis: 22px;
+                width: 22px;
+                background: #b8860b;
+                border-color: #b8860b;
+                border-radius: 10px;
+            }
         </style>
 
     </head>
@@ -458,10 +493,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     <!-- Big Zoomable Image Viewport -->
                     <!-- <div class="zoom-container w-full aspect-square cursor-crosshair flex items-center justify-center p-6 md:p-12 bg-white" id="zoom-viewport"> -->
-                        <div class="product-image-container">
-                            <img alt="{{product.name}}" class="zoom-image w-full h-full object-contain select-none transition-transform duration-100 ease-out" id="main-product-image" 
-                            src="{{ product.primary_image.image.url}}"/>
-                       </div>
+                        <div class="product-image-container relative" id="zoom-viewport">
+                            <img
+                                alt="{{ product.name }}"
+                                class="zoom-image w-full h-full object-contain select-none transition-transform duration-100 ease-out"
+                                id="main-product-image"
+                                src="{{ product.primary_image.image.url }}"
+                            />
+
+                            <!-- Image dots inside main image -->
+                            <div id="image-dots" class="absolute bottom-3 flex items-center justify-center gap-2 z-30">
+                            </div>
+                        </div>
                 </div>
                 
                 <!-- Thumbnail Gallery -->
@@ -1058,7 +1101,115 @@ document.addEventListener("DOMContentLoaded", function () {
 
         let currentScale = 1;
         let isHovering = false;
+        const imageDots = document.getElementById('image-dots');
 
+        const imageSources = Array.from(thumbButtons)
+            .filter(btn => btn.getAttribute('data-src'))
+            .map(btn => btn.getAttribute('data-src'));
+
+        let currentImageIndex = 0;
+
+        function updateImage(index) {
+            if (!imageSources.length || !mainImage) return;
+
+            currentImageIndex =
+                (index + imageSources.length) % imageSources.length;
+
+            mainImage.src = imageSources[currentImageIndex];
+
+            // Update active dots
+            imageDots.querySelectorAll('.image-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentImageIndex);
+            });
+
+            // Update active thumbnail
+            thumbButtons.forEach(btn => {
+                const active =
+                    btn.getAttribute('data-src') === imageSources[currentImageIndex];
+
+                btn.classList.toggle('border-black', active);
+                btn.classList.toggle('border-2', active);
+                btn.classList.toggle('border', !active);
+                btn.classList.toggle('border-[#e5e7eb]', !active);
+            });
+
+            // Reset zoom
+            currentScale = 1;
+            mainImage.style.transform = 'scale(1)';
+            mainImage.style.transformOrigin = 'center center';
+        }
+
+        // Create dots automatically
+        if (imageDots) {
+            imageDots.innerHTML = imageSources.map((src, index) => `
+                <button type="button"
+                    class="image-dot"
+                    data-index="${index}"
+                    aria-label="View image ${index + 1}">
+                </button>
+            `).join('');
+
+            imageDots.querySelectorAll('.image-dot').forEach(dot => {
+                dot.addEventListener('click', () => {
+                    updateImage(Number(dot.dataset.index));
+                });
+            });
+        }
+
+        // Initial image
+        updateImage(0);
+
+        // Mobile swipe
+        let touchStartX = 0;
+
+        if (zoomViewport) {
+            zoomViewport.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].clientX;
+            }, { passive: true });
+
+            zoomViewport.addEventListener('touchend', e => {
+                const difference = touchStartX - e.changedTouches[0].clientX;
+
+                if (Math.abs(difference) > 50) {
+                    updateImage(
+                        difference > 0
+                            ? currentImageIndex + 1
+                            : currentImageIndex - 1
+                    );
+                }
+            }, { passive: true });
+        }
+
+        // Desktop mouse drag
+        let mouseStartX = 0;
+        let isDragging = false;
+
+        if (zoomViewport) {
+            zoomViewport.addEventListener('mousedown', e => {
+                mouseStartX = e.clientX;
+                isDragging = true;
+            });
+
+            zoomViewport.addEventListener('mouseup', e => {
+                if (!isDragging) return;
+
+                const difference = mouseStartX - e.clientX;
+
+                if (Math.abs(difference) > 50) {
+                    updateImage(
+                        difference > 0
+                            ? currentImageIndex + 1
+                            : currentImageIndex - 1
+                    );
+                }
+
+                isDragging = false;
+            });
+
+            zoomViewport.addEventListener('mouseleave', () => {
+                isDragging = false;
+            });
+        }
         // Thumbnail Click Handlers
         const videoModal = document.getElementById('product-video-modal');
         const productVideo = document.getElementById('main-product-video');
@@ -1105,8 +1256,12 @@ document.addEventListener("DOMContentLoaded", function () {
             // Normal image thumbnail
             const newSrc = btn.getAttribute('data-src');
 
-            if (newSrc && mainImage) {
-                mainImage.src = newSrc;
+            if (newSrc) {
+                const selectedIndex = imageSources.indexOf(newSrc);
+
+                if (selectedIndex !== -1) {
+                    updateImage(selectedIndex);
+                }
             }
 
             // Active thumbnail styling
