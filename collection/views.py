@@ -7,13 +7,18 @@ from itertools import chain
 
 # Create your views here.
 def mens_collection_view(request):
-    mens_products = Products.objects.filter(category__slug="mens-watches", is_active=True).prefetch_related("images")
 
-    paginator = Paginator(mens_products, 8)  # 4 products per page
-    page_number = request.GET.get("page")
-    products = paginator.get_page(page_number)
-    
-    return render(request,'mens-collection.html',{'products': products})
+    products = Products.objects.filter(
+        is_active=True,
+        gender='men'
+    ).select_related('category').prefetch_related('images')
+
+    categories = Categories.objects.all()
+
+    return render(request, 'mens-collection.html', {
+        'products': products,
+        'categories': categories,
+    })
 
 def all_collection_view(request):
     watch_types = WatchType.objects.filter(is_active=True).order_by("created_at")
@@ -57,18 +62,19 @@ def category_products_view(request,slug):
         }
     )
 
-def watch_type_products_view(request, slug):
+def categories_view(request, slug):
 
-    watch_type = get_object_or_404(
-        WatchType,
+    categories = get_object_or_404(
+        Categories,
         slug=slug,
         is_active=True
     )
 
     products = Products.objects.filter(
-        watch_type=watch_type,
+        category=categories,
         is_active=True
     ).prefetch_related("images")
+
 
     # Get price range from URL
     min_price = request.GET.get("min_price")
@@ -109,9 +115,9 @@ def watch_type_products_view(request, slug):
         sort = "alpha-asc"
         products = products.order_by("name")
 
-    return render(request, "watch-type-products.html",
+    return render(request, "categories.html",
         {
-            "watch_type": watch_type,
+            "categories": categories,
             "products": products,
             "min_price": min_price or "",
             "max_price": max_price or "",
