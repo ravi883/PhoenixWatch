@@ -495,24 +495,24 @@
         <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" style="padding-bottom:0px; padding-top: 50px;">
             <div class="flex justify-between items-end mb-stack-lg">
                 <h3 class="font-headline-lg text-headline-lg text-primary">Shop by Category</h3>
-                <a class="font-label-caps text-label-caps text-secondary hover:text-primary underline decoration-1 underline-offset-4 hidden md:inline-block" href="{% url 'all-collection-view' %}">VIEW ALL CATEGORIES</a>
+                <!-- <a class="font-label-caps text-label-caps text-secondary hover:text-primary underline decoration-1 underline-offset-4 hidden md:inline-block" href="{% url 'all-collection-view' %}">VIEW ALL CATEGORIES</a> -->
             </div>
             <div class="grid grid-cols-3 gap-x-3 gap-y-6 pb-4 md:grid-cols-5 md:gap-gutter">
 
                 {% for category in categories %}
-                    {% if category.category_type == "watch" %}
-                        <a href="{% url 'watch-type-products' category.slug %}"
+                    <!-- {% if category.category_type == "watch" %} -->
+                        <a href="{% url 'categories-view' category.slug %}"
                         class="group flex flex-col items-center
                         {% if forloop.counter == 4 %}col-start-1 ml-[100%]{% endif %}
                             {% if forloop.counter == 5 %}col-start-2 ml-[110%]{% endif %}
                             md:col-auto md:ml-0">
-                    {% else %}
-                        <a href="{% url 'strap_type_products' category.slug %}"
+                    <!-- {% else %} -->
+                        <!-- <a href="{% url 'strap_type_products' category.slug %}"
                         class="group flex flex-col items-center
                         {% if forloop.counter == 4 %}col-start-1 ml-[100%]{% endif %}
                             {% if forloop.counter == 5 %}col-start-2 ml-[110%]{% endif %}
-                            md:col-auto md:ml-0">
-                    {% endif %}
+                            md:col-auto md:ml-0"> -->
+                    <!-- {% endif %} -->
 
                     <div class="w-24 h-24 sm:w-28 sm:h-28 md:w-36 md:h-36 lg:w-44 lg:h-44
                         rounded-full bg-surface-container mb-stack-sm
@@ -764,4 +764,5 @@
 
 <!-- Toast Container -->
 <div id="toast-container"></div>
+{% include 'includes/whatsapp-float.html' %}
 </body></html>

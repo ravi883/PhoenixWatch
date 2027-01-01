@@ -38,6 +38,143 @@
                     -ms-overflow-style: none;
                     scrollbar-width: none;
                 }
+                /* Category Buttons */
+
+                /* Luxury Category Dropdown */
+
+                .category-dropdown {
+                    position: relative;
+                    display: inline-flex;
+                    align-items: center;
+                }
+
+                #category-filter {
+                    appearance: none;
+                    -webkit-appearance: none;
+                    -moz-appearance: none;
+
+                    background: linear-gradient(
+                        135deg, #171717, #30291e
+                    );
+
+                    color: #d4af65;
+                    border: 1px solid #b38b40;
+                    border-radius: 12px;
+
+                    padding: 12px 42px 12px 42px;
+
+                    font-family: 'Inter', sans-serif;
+                    font-size: 14px;
+                    font-weight: 600;
+                    letter-spacing: 0.5px;
+
+                    min-width: 185px;
+                    cursor: pointer;
+                    outline: none;
+
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    transition: all 0.3s ease;
+                }
+
+                #category-filter:hover {
+                    border-color: #d4af65;
+                    box-shadow: 0 4px 18px rgba(179,139,64,0.35);
+                    transform: translateY(-2px);
+                }
+
+                #category-filter:focus {
+                    border-color: #d4af65;
+                    box-shadow: 0 0 0 3px rgba(212,175,101,0.25);
+                }
+
+                /* Dropdown options */
+
+                #category-filter option {
+                    background: #ffffff;
+                    color: #171717;
+                    font-size: 14px;
+                    padding: 12px;
+                }
+
+                /* Filter icon */
+
+                .category-dropdown .filter-icon {
+                    position: absolute;
+                    left: 12px;
+                    color: #d4af65;
+                    font-size: 20px;
+                    pointer-events: none;
+                }
+
+                /* Arrow icon */
+
+                .category-dropdown .arrow-icon {
+                    position: absolute;
+                    right: 12px;
+                    color: #d4af65;
+                    font-size: 20px;
+                    pointer-events: none;
+                }
+
+                /* Mobile responsive */
+
+                @media (max-width: 640px) {
+                    #category-filter {
+                        min-width: 145px;
+                        font-size: 11px;
+                        padding: 10px 30px 10px 32px;
+                        border-radius: 8px;
+                    }
+
+                    .category-dropdown .filter-icon {
+                        left: 8px;
+                        font-size: 16px;
+                    }
+
+                    .category-dropdown .arrow-icon {
+                        right: 7px;
+                        font-size: 16px;
+                    }
+                }
+
+                /* Pagination Buttons */
+
+                .pagination-btn {
+                    min-width: 40px;
+                    height: 40px;
+                    padding: 0 14px;
+                    border: 1px solid #d6c6a5;
+                    border-radius: 50px;
+                    background: white;
+                    color: #292524;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                }
+
+                .pagination-btn:hover:not(:disabled) {
+                    background: #f5efe3;
+                    border-color: #b38b40;
+                }
+
+                .pagination-btn.pagination-active {
+                    background: #171717;
+                    color: #d4af65;
+                    border-color: #b38b40;
+                }
+
+                .pagination-btn:disabled {
+                    opacity: 0.4;
+                    cursor: not-allowed;
+                }
+
+                @media (max-width: 640px) {
+                    .pagination-btn {
+                        min-width: 34px;
+                        height: 34px;
+                        padding: 0 10px;
+                        font-size: 12px;
+                    }
+                }
                 
             </style>
     </head>
@@ -84,19 +221,32 @@
             </div>
         </section>
 
+
         <!-- Product Gallery Grid -->
         <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-section-gap">
             <div class="flex justify-between items-center mb-stack-lg border-b border-surface-container pb-4">
-                <span class="font-label-caps text-label-caps text-secondary">Showing {{ products.paginator.count }} Timepieces</span>
-                <button class="flex items-center gap-2 font-label-caps text-label-caps text-primary hover:text-secondary transition-colors">
-                                    Sort By <span class="material-symbols-outlined text-sm" data-icon="expand_more">expand_more</span>
-                </button>
+                <span id="product-count" class="font-label-caps text-label-caps text-secondary">Showing {{ products|length }} Products</span>
+                <div class="category-dropdown">
+                    <span class="material-symbols-outlined filter-icon">tune</span>
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                        {% for category in categories %}
+                            <option value="{{ category.slug }}">
+                                {{ category.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <span class="material-symbols-outlined arrow-icon">
+                        expand_more
+                    </span>
+                </div>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-6 lg:gap-8 transition-all duration-300"
                 id="product-grid">
                 {% for product in products %}
-                    <article class="product-card group flex flex-col bg-white border border-sand hover:border-gold transition-all duration-300 p-2 sm:p-3 relative">
+                    <article data-category="{{ product.category.slug }}" class="product-card group flex flex-col bg-white border border-sand hover:border-gold transition-all duration-300 p-2 sm:p-3 relative">
                         <!-- Product Card 1 -->
                         <a href="{% url 'product-detail' product.slug %}" class="block h-full">
                             <div class="group flex flex-col h-full">
@@ -113,7 +263,7 @@
                                     </h3>
 
                                     <p class="text-[9px] sm:text-[11px] text-stone-500 mt-1 uppercase tracking-wide sm:tracking-wider truncate">
-                                        {{ product.strap_type }}
+                                        {%if strap_type%}{{ product.strap_type }}{%endif%}
                                     </p>
 
                                     <!-- Price -->
@@ -136,43 +286,166 @@
                 {% endfor %}
             </div>
 
-            <!-- Pagination -->
-            {% if products.has_other_pages %}
-                <div class="mt-section-gap flex justify-center items-center gap-stack-md font-body-md text-body-md">
-                    {% if products.has_previous %}
-                        <a href="?page={{ products.previous_page_number }}" class="w-10 h-10 flex items-center justify-center rounded-full text-secondary hover:bg-surface-container transition-colors">
-                            <span class="material-symbols-outlined text-sm">
-                                arrow_back
-                            </span>
-                        </a>
-                    {% endif %}
-
-                    {% for num in products.paginator.page_range %}
-                        {% if products.number == num %}
-                            <a href="?page={{ num }}" class="w-10 h-10 flex items-center justify-center rounded-full bg-primary text-on-primary transition-colors">
-                                {{ num }}
-                            </a>
-                        {% else %}
-                            <a href="?page={{ num }}" class="w-10 h-10 flex items-center justify-center rounded-full text-secondary hover:bg-surface-container transition-colors">
-                                {{ num }}
-                            </a>
-                        {% endif %}
-                    {% endfor %}
-
-                    {% if products.has_next %}
-                        <a href="?page={{ products.next_page_number }}" class="flex items-center gap-2 text-primary hover:text-secondary transition-colors ml-4 font-label-caps text-label-caps">
-                            Next
-                            <span class="material-symbols-outlined text-sm">
-                                arrow_forward
-                            </span>
-                        </a>
-                    {% endif %}
+            <!-- No Products Found -->
+                <div id="no-products" class="hidden text-center py-12">
+                    <p class="text-lg text-secondary">
+                        No products found.
+                    </p>
                 </div>
-            {% endif %}
+
+                <!-- JavaScript Pagination -->
+                <div id="pagination" class="flex flex-wrap justify-center items-center gap-2 mt-8 mb-6">
+                </div>
+
         </section>
     </main>
 
     <!-- Footer -->
     {% include "includes/footer.html" %}
 
+   <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const productsPerPage = 8;
+
+    const products = Array.from(
+        document.querySelectorAll(".product-card")
+    );
+
+    const categoryFilter = document.getElementById("category-filter");
+    const pagination = document.getElementById("pagination");
+    const productCount = document.getElementById("product-count");
+    const noProducts = document.getElementById("no-products");
+
+    let currentCategory = "all";
+    let currentPage = 1;
+
+    function renderProducts() {
+
+        const filteredProducts = products.filter(product => {
+
+            return currentCategory === "all" ||
+                   product.dataset.category === currentCategory;
+
+        });
+
+        const totalProducts = filteredProducts.length;
+
+        const totalPages = Math.ceil(
+            totalProducts / productsPerPage
+        );
+
+        const start = (currentPage - 1) * productsPerPage;
+        const end = start + productsPerPage;
+
+        // Hide all products
+        products.forEach(product => {
+            product.style.display = "none";
+        });
+
+        // Show filtered products
+        filteredProducts.slice(start, end).forEach(product => {
+            product.style.display = "";
+        });
+
+        // Update product count
+        if (totalProducts === 0) {
+
+            productCount.textContent = "Showing 0 Products";
+
+        } else {
+
+            productCount.textContent =
+                `Showing ${start + 1}–${Math.min(end, totalProducts)} of ${totalProducts} Products`;
+
+        }
+
+        // No products message
+        noProducts.classList.toggle(
+            "hidden",
+            totalProducts > 0
+        );
+
+        renderPagination(totalPages);
+    }
+
+
+    function renderPagination(totalPages) {
+
+        pagination.innerHTML = "";
+
+        if (totalPages <= 1) return;
+
+        createPageButton(
+            "Previous",
+            currentPage - 1,
+            currentPage === 1
+        );
+
+        for (let page = 1; page <= totalPages; page++) {
+
+            createPageButton(page, page, false);
+
+        }
+
+        createPageButton(
+            "Next",
+            currentPage + 1,
+            currentPage === totalPages
+        );
+    }
+
+
+    function createPageButton(label, page, disabled) {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.textContent = label;
+        button.className = "pagination-btn";
+        button.disabled = disabled;
+
+        if (label === currentPage) {
+            button.classList.add("pagination-active");
+        }
+
+        button.addEventListener("click", function () {
+
+            if (disabled) return;
+
+            currentPage = page;
+
+            renderProducts();
+
+            document.getElementById("product-grid")
+                .scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+        });
+
+        pagination.appendChild(button);
+    }
+
+
+    // Category dropdown change
+    categoryFilter.addEventListener("change", function () {
+
+        currentCategory = this.value;
+
+        // Reset pagination
+        currentPage = 1;
+
+        renderProducts();
+
+    });
+
+
+    // Initial load
+    renderProducts();
+
+});
+</script>
+{% include 'includes/whatsapp-float.html' %}
 </body></html>

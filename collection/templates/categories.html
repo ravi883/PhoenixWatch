@@ -193,7 +193,7 @@
                         </div>
                         <button class="bg-charcoal text-white text-[10px] tracking-widest uppercase px-4 py-1.5 hover:bg-gold transition-colors" type="submit" style="color: #fcf9f8; background-color: black;">Apply Filters</button>
                         {% if min_price or max_price %}
-                            <a href="{% if watch_type %}{% url 'watch-type-products' watch_type.slug %}{% else %}{% url 'strap_type_products' category.slug %}{% endif %}"
+                            <a href="{% url 'categories-view' categories.slug %}"
                                 class="border border-stone-300 text-charcoal text-[10px] tracking-widest uppercase px-4 py-1.5 hover:bg-stone-100 transition-colors">
                                 Clear Filter
                             </a>
@@ -373,4 +373,5 @@
         updateCartCounter();
     });
 </script>
+{% include 'includes/whatsapp-float.html' %}
 </body></html>

@@ -57,8 +57,8 @@ def home_view(request):
     banners = Banner.objects.filter(is_active=True).order_by('id')
     headlines = Headline.objects.filter(is_active=True)
 
-    watch_types = WatchType.objects.filter(is_active=True).order_by("created_at")
-    strap_types = StrapType.objects.filter(is_active=True).order_by('created_at')
+    watch_types = Categories.objects.filter(is_active=True).order_by("created_at")
+    # strap_types = StrapType.objects.filter(is_active=True).order_by('created_at')
 
     brands = Brand.objects.filter(is_active=True)
 
@@ -72,9 +72,9 @@ def home_view(request):
         category.category_type = "watch"
         categories.append(category)
 
-    for category in strap_types:
-        category.category_type = "strap"
-        categories.append(category)
+    # for category in strap_types:
+    #     category.category_type = "strap"
+    #     categories.append(category)
 
     # Only first 5 for homepage
     home_categories = categories[:5]

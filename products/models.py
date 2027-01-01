@@ -38,6 +38,44 @@ class Categories(BaseModel):
     def __str__(self):
         return self.name
 
+class SubCategory(models.Model):
+    category = models.ForeignKey(
+        Categories,
+        on_delete=models.CASCADE,
+        related_name="subcategories"
+    )
+    name = models.CharField(max_length=100)
+    slug = models.SlugField(max_length=150, unique=True)
+    image = models.ImageField(
+        upload_to="subcategories/",
+        blank=True,
+        null=True
+    )
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["category", "name"]
+        verbose_name_plural = "Sub Categories"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["category", "name"],
+                name="unique_product_subcategory"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.category.name} - {self.name}"
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(
+                f"{self.category.name}-{self.name}"
+            )
+        super().save(*args, **kwargs)
+
+
 
 class WatchType(BaseModel):
     name = models.CharField(max_length=100, unique=True)
@@ -59,12 +97,86 @@ class StrapType(BaseModel):
         return self.name
 
 class Products(BaseModel):
+    GENDER_CHOICES = [
+        ("men", "Men"),
+        ("women", "Women"),
+        ("unisex", "Unisex"),
+        ("kids", "Kids"),
+    ]
     product_id = models.CharField(max_length=20, unique=True, editable=False)
     name = models.CharField(max_length=200)
     description = models.TextField(blank=True)
     category = models.ForeignKey(Categories, on_delete=models.PROTECT, related_name="products")
-    watch_type = models.ForeignKey(WatchType, on_delete=models.PROTECT, related_name="products")
-    strap_type = models.ForeignKey(StrapType, on_delete=models.PROTECT, related_name="products")
+    subcategory = models.ForeignKey(
+        SubCategory,
+        on_delete=models.PROTECT,
+        related_name="subcategory_products",
+        blank=True,
+        null=True
+    )
+    watch_type = models.ForeignKey(WatchType, null=True, blank=True, on_delete=models.PROTECT, related_name="products")
+    strap_type = models.ForeignKey(StrapType, null=True, blank=True, on_delete=models.PROTECT, related_name="products")
+    gender = models.CharField(
+        max_length=10,
+        choices=GENDER_CHOICES,
+        default="unisex"
+    )
+    # ==========================
+    # GOGGLES SPECIFICATIONS
+    # ==========================
+
+    frame_material = models.CharField(
+        max_length=100,
+        blank=True
+    )
+
+    frame_shape = models.CharField(
+        max_length=100,
+        blank=True
+    )
+
+    lens_color = models.CharField(
+        max_length=100,
+        blank=True
+    )
+
+    lens_type = models.CharField(
+        max_length=100,
+        blank=True
+    )
+
+    uv_protection = models.CharField(
+        max_length=100,
+        blank=True
+    )
+
+    # ==========================
+    # JEWELLERY SPECIFICATIONS
+    # ==========================
+
+    base_material = models.CharField(
+        max_length=100,
+        blank=True
+    )
+
+    gold_plating = models.CharField(
+        max_length=100,
+        blank=True
+    )
+
+    jewellery_size = models.CharField(
+        max_length=100,
+        blank=True
+    )
+
+    weight = models.DecimalField(
+        max_digits=8,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        help_text="Weight in grams"
+    )
+
     actual_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     price = models.DecimalField(max_digits=10, decimal_places=2)
     stock = models.PositiveIntegerField(default=0)
@@ -92,6 +204,19 @@ class Products(BaseModel):
                 ).exists():
                     self.product_id = code
                     break
+
+        if not self.slug:
+            base_slug = slugify(self.name) or "product"
+            slug = base_slug
+            counter = 1
+
+            while Products.objects.exclude(
+                pk=self.pk
+            ).filter(slug=slug).exists():
+                slug = f"{base_slug}-{counter}"
+                counter += 1
+
+            self.slug = slug
 
         super().save(*args, **kwargs)
 
